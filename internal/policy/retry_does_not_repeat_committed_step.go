@@ -13,8 +13,7 @@ func EvaluateRetryDoesNotRepeatCommittedStep(ctx Context) (Result, error) {
 	steps := []string{"reserve", "notify", "audit"}
 	pending := []string{}
 	for _, step := range steps {
-		state := completed[step]
-		if state == "committed" || state == "" {
+		if completed[step] != "committed" {
 			pending = append(pending, step)
 		}
 	}
